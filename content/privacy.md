@@ -1,6 +1,7 @@
 ---
 title: "Privacy"
 layout: "privacy"
+markup: "html"
 ---
 
 <h1>Our Privacy Policy</h1>

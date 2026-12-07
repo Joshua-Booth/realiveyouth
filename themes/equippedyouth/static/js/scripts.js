@@ -216,10 +216,9 @@ function loadSavedPosts() {
         cards.push({ key: type + "|" + title, links: [postLink, typeLink], share: shareLink });
     }
 
-    if (content.childElementCount == 0) {
-        errorDiv.style.display = "block";
-        errorDiv.style.visibility = "visible";
-    }
+    var empty = content.childElementCount == 0;
+    errorDiv.style.display = empty ? "block" : "none";
+    errorDiv.style.visibility = empty ? "visible" : "hidden";
 
     // Saved posts only store their title, and the address made from it above
     // is wrong for some posts, so correct each card once the search index loads.

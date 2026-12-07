@@ -10,7 +10,7 @@ markup: "html"
 <p>Effective date: November 10, 2019</p>
 
 
-<p>Realive Equipped Youth Manual ("us", "we", or "our") operates the https://realiveyouth.netlify.com/ website and the Realive Equipped Youth Manual mobile application (the "Service").</p>
+<p>Realive Equipped Youth Manual ("us", "we", or "our") operates the https://realiveyouth.netlify.app/ website and the Realive Equipped Youth Manual mobile application (the "Service").</p>
 
 <p>This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.</p>
 
@@ -140,6 +140,6 @@ Personal Data collected: email address; first name; last name.</p>
 <h2>Contact Us</h2>
 <p>If you have any questions about this Privacy Policy, please contact us:</p>
 <ul>
-    <li>By email: youthpastors@ccnz.org.nz</li>
-    <li>By visiting this page on our website: https://realiveyouth.netlify.com/contact/</li>
+    <li>By email: {{< email >}}</li>
+    <li>By visiting our <a href="/contact/">contact page</a></li>
 </ul>

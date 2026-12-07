@@ -3,7 +3,7 @@
 {{- if eq .Kind "404" -}}
 	{{- $title = "Page Not Found" -}}
 {{- else if not .IsPage -}}
-	{{- $title = humanize .Title -}}
+	{{- $title = title (humanize .Title) -}}
 {{- end -}}
 {{- $fullTitle := .Site.Title -}}
 {{- if and $title (not .IsHome) -}}
@@ -35,7 +35,7 @@
 <title>{{ $fullTitle }}</title>
 <meta name="description" content="{{ $description }}">
 <meta property="og:site_name" content="{{ .Site.Title }}">
-<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:type" content="{{ if and .IsPage (in .Site.Params.mainSections .Type) }}article{{ else }}website{{ end }}">
 <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ $title }}{{ end }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ .Permalink }}">

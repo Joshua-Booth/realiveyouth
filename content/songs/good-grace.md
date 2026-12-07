@@ -7,6 +7,6 @@ type: songs
 link: >-
   https://open.spotify.com/track/7fScU9A4yxeXpPnd4EryUc?si=5IfiIq4aRGm691GJs2wD6Q
 lyrics: >-
-  https://www.musixmatch.com/lyrics/Hillsong-UNITED/Good-Grace
+  https://hillsong.com/music/united/people-live/good-grace-live/lyrics
 ---
 

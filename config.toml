@@ -4,6 +4,7 @@ title = "Realive Equipped Youth Manual"
 theme = "equippedyouth"
 
 [params]
+  description = "An online resource to enable young people to live, serve and tell others about Jesus."
   mainSections = ["bible_verses", "questions", "songs", "podcasts", "testimonies", "articles", "videos"]
 [outputs]
   home = ["HTML", "RSS", "JSON"]

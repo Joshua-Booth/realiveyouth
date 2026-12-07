@@ -4,31 +4,31 @@
         <div class="nav-overlay bottom-nav uk-width-1-1 uk-flex uk-flex-around">
             <!-- Featured Page (Index) -->
             <div class="mobile-nav-item uk-text-center">
-                <a href="{{.Site.BaseURL}}" uk-icon="icon: star; ratio: 1.8"></a><br>
+                <a href="{{.Site.BaseURL}}" aria-label="Featured" uk-icon="icon: star; ratio: 1.8"></a><br>
                 <span class="uk-text-small">Featured</span>
             </div>
 
             <!-- Saved Posts Page Button -->
             <div class="mobile-nav-item uk-text-center" style="margin-top: 2px">
-                <a href="{{.Site.BaseURL}}saved" uk-icon="icon: bookmark; ratio: 1.8"></a><br>
+                <a href="{{.Site.BaseURL}}saved" aria-label="Saved" uk-icon="icon: bookmark; ratio: 1.8"></a><br>
                 <p class="uk-text-small uk-margin-remove">Saved</p>
             </div>
 
             <!-- Featured Page (Index) Button -->
             <div class="mobile-nav-item uk-text-center">
-                <a href="{{.Site.BaseURL}}categories" uk-icon="icon: folder; ratio: 1.8"></a><br>
+                <a href="{{.Site.BaseURL}}categories" aria-label="Resources" uk-icon="icon: folder; ratio: 1.8"></a><br>
                 <span class="uk-text-small">Resources</span>
             </div>
 
             <!-- Seach Button -->
             <div class="mobile-nav-item uk-text-center">
-                <a class="" aria-label="Navigation" uk-icon="icon: search; ratio: 1.8" uk-toggle="target: .bottom-nav; animation: uk-animation-fade" href="#" onclick="hideMoreButton()"></a>
+                <a class="" aria-label="Search" uk-icon="icon: search; ratio: 1.8" uk-toggle="target: .bottom-nav; animation: uk-animation-fade" href="#" onclick="hideMoreButton()"></a>
                 <br><span class="uk-text-small">Search</span>
             </div>
 
             <!-- More Content Button -->
             <div id="moreButton" class="mobile-nav-item uk-display-flex uk-text-center">
-                <a href="#offcanvas-nav" uk-icon="icon: menu; ratio: 1.8" data-uk-toggle>
+                <a href="#offcanvas-nav" aria-label="More" uk-icon="icon: menu; ratio: 1.8" data-uk-toggle>
                 </a><br>
                 <span class="uk-text-small">More</span>
             </div>
@@ -42,7 +42,7 @@
                 </form>
             </div>
             <!-- Close Search Button -->
-            <a class="uk-navbar-toggle" uk-close uk-toggle="target: .bottom-nav; animation: uk-animation-fade" href="#" onclick="hideMoreButton()"></a>
+            <a class="uk-navbar-toggle" aria-label="Close search" uk-close uk-toggle="target: .bottom-nav; animation: uk-animation-fade" href="#" onclick="hideMoreButton()"></a>
         </div>
     </div>
 </nav>

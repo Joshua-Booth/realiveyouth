@@ -3,11 +3,6 @@
 <head>
     {{ block "metadata" . }}{{ end }}
     {{- partial "head.html" . -}}
-    <title>
-		{{ block "title" . }}
-			{{ .Site.Title }}
-		{{ end }}
-	</title>
     <link rel="stylesheet" href="{{.Site.BaseURL}}css/content.css" type="text/css"/>
 </head>
 <body>
@@ -47,7 +42,7 @@
       	</div>
 
       	<!-- Share Button -->
-      	<a href="#" uk-toggle="target: #share-modal">
+      	<a href="#" uk-toggle="target: #{{ partial "share-id.html" . }}">
         	<div data-uk-scrollspy="cls: uk-animation-slide-bottom-small uk-border-circle single-post-share small-shadow">
           		<img class="uk-image" href="#" data-src="{{.Site.BaseURL}}/img/Share.svg" width="30px" height="30px" alt="Share" uk-img>
         	</div>

@@ -1,8 +1,4 @@
 {{ define "metadata" }}
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <meta name="keywords" content="">
-    <title>Realive Equipped Youth Manual</title>
     <!-- Stops each slide's slide-in animation from widening the page. Clip, not hidden, which would make the slideshow a scroll container and stretch it around the floated buttons. -->
     <style>.slideshow-container { overflow-x: clip; }</style>
 {{ end }}
@@ -129,15 +125,15 @@
     <!-- Share Modal -->
     <div id="share-modal" class="uk-flex-top" uk-modal>
         <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical uk-text-center">
-            <button class="uk-modal-close-default" type="button" uk-close></button>
+            <button class="uk-modal-close-default" type="button" aria-label="Close" uk-close></button>
             <h2 class="uk-h3">Share</h2>
             <hr>
             <button id="link-share" class="uk-button uk-button-secondary uk-width-1-2 uk-margin uk-margin-remove-top" onclick="copyLink('{{ .Permalink }}');">Copy Link</button>
             <hr class="uk-invisible">
-            <a id="facebook-share" class="uk-margin-small-right" href="https://facebook.com/sharer.php?u={{ .Permalink }}" rel="noopener nofollow" target="_blank" uk-icon="facebook"></a>
-            <a id="twitter-share" class="uk-margin-small-right" href="https://twitter.com/intent/tweet?url={{ .Permalink }}" rel="noopener nofollow" target="_blank" uk-icon="twitter"></a>
-            <a id="email-share" class="uk-margin-small-right" href="mailto:?subject={{ .Title }}&amp;body={{ .Permalink }}" target="_blank" uk-icon="mail"></a>
-            <a id="sms-share" class="uk-margin-small-right uk-hidden@m " href="sms:?&amp;body={{ .Permalink }}" target="_blank" uk-icon="commenting"></a>
+            <a id="facebook-share" class="uk-margin-small-right" href="https://facebook.com/sharer.php?u={{ .Permalink }}" rel="noopener nofollow" target="_blank" aria-label="Share on Facebook" uk-icon="facebook"></a>
+            <a id="twitter-share" class="uk-margin-small-right" href="https://twitter.com/intent/tweet?url={{ .Permalink }}" rel="noopener nofollow" target="_blank" aria-label="Share on Twitter" uk-icon="twitter"></a>
+            <a id="email-share" class="uk-margin-small-right" href="mailto:?subject={{ .Title }}&amp;body={{ .Permalink }}" target="_blank" aria-label="Share by email" uk-icon="mail"></a>
+            <a id="sms-share" class="uk-margin-small-right uk-hidden@m " href="sms:?&amp;body={{ .Permalink }}" target="_blank" aria-label="Share by text message" uk-icon="commenting"></a>
         </div>
     </div>
 
@@ -235,8 +231,9 @@
 
             var postType = slides[slideIndex-1].children[0].innerText;
             var postName = slides[slideIndex-1].children[1].innerText;
+            var postTitle = slides[slideIndex-1].querySelector(".slide-image").alt;
 
-            shareSavedPost(postType, postName);
+            shareSavedPost(postType, postName, postTitle);
             setTimeout(showSlide, 4000); // Change slide every 4 seconds        
         }
     </script>

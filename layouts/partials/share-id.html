@@ -1,0 +1,2 @@
+{{- /* Each page's share popup gets its own ID, as list pages have one popup per card. */ -}}
+{{- printf "share-modal-%s" (substr (md5 .RelPermalink) 0 8) -}}

@@ -15,8 +15,8 @@ This is a high level checklist, please read sections below for more details.
 * Notified team and arranged a meeting around 2-3 weeks out from the night.
 * Decided on the theme and format of the night.
 * Completed planning form and sent to supervisor at least 1 week before rostered night.
-* Contact Martin Varney is supper is needed.
-* Get budget approval is finance is required.
+* Contact Martin Varney if supper is needed.
+* Get budget approval if finance is required.
 * Check in with team in the week leading up to the night to ensure all responsibilities have been actioned.
 * Arrange with team to meet and have setup completed by 6:30
 * Meet with supervisor and team for prayer at 6:55pm ready for games to start @ 7:15pm

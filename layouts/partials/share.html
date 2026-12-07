@@ -1,8 +1,8 @@
 <!-- Share Modal -->
-<div id="share-modal" class="uk-flex-top" uk-modal>
+<div id="{{ partial "share-id.html" . }}" class="uk-flex-top" uk-modal>
     <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical uk-text-center">
         <!-- Close Button -->
-        <button class="uk-modal-close-default" type="button" uk-close></button>
+        <button class="uk-modal-close-default" type="button" aria-label="Close" uk-close></button>
 
         <!-- Heading -->
         <h2 class="uk-h3">Share</h2>
@@ -13,9 +13,9 @@
         <hr class="uk-invisible">
 
         <!-- Sharing Options -->
-        <a class="uk-margin-small-right" href="https://facebook.com/sharer.php?u={{ .Permalink }}" rel="noopener nofollow" target="_blank" uk-icon="facebook"></a>
-        <a class="uk-margin-small-right" href="https://twitter.com/intent/tweet?url={{ .Permalink }}" rel="noopener nofollow" target="_blank" uk-icon="twitter"></a>
-        <a class="uk-margin-small-right" href="mailto:?subject={{ .Title }}&amp;body={{ .Permalink }}" target="_blank" uk-icon="mail"></a>
-        <a class="uk-margin-small-right uk-hidden@m " href="sms:?&amp;body={{ .Permalink }}" target="_blank" uk-icon="commenting"></a>
+        <a class="uk-margin-small-right" href="https://facebook.com/sharer.php?u={{ .Permalink }}" rel="noopener nofollow" target="_blank" aria-label="Share on Facebook" uk-icon="facebook"></a>
+        <a class="uk-margin-small-right" href="https://twitter.com/intent/tweet?url={{ .Permalink }}" rel="noopener nofollow" target="_blank" aria-label="Share on Twitter" uk-icon="twitter"></a>
+        <a class="uk-margin-small-right" href="mailto:?subject={{ .Title }}&amp;body={{ .Permalink }}" target="_blank" aria-label="Share by email" uk-icon="mail"></a>
+        <a class="uk-margin-small-right uk-hidden@m " href="sms:?&amp;body={{ .Permalink }}" target="_blank" aria-label="Share by text message" uk-icon="commenting"></a>
     </div>
 </div>

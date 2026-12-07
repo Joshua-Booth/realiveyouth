@@ -1,16 +1,34 @@
-// The save buttons are divs, so Enter and Space need to press them like real buttons
+// The save buttons are divs, so Enter and Space need to press them like real
+// buttons do: Enter when it goes down and Space when it comes up. Neither key
+// scrolls the page, even when held.
+var spacePressedOn = null;
+
+function isDivButton(element) {
+    return element.tagName != "BUTTON" && element.getAttribute && element.getAttribute("role") == "button";
+}
+
 document.addEventListener("keydown", function (e) {
-    var target = e.target;
-    if (target.tagName == "BUTTON" || !target.getAttribute || target.getAttribute("role") != "button") {
+    if ((e.key != "Enter" && e.key != " ") || !isDivButton(e.target)) {
         return;
     }
-    if (e.key == "Enter" || e.key == " ") {
-        // Held keys repeat, so press once but keep the page from scrolling on every repeat
-        e.preventDefault();
-        if (!e.repeat) {
-            target.click();
-        }
+    e.preventDefault();
+    if (e.key == " ") {
+        spacePressedOn = e.target;
     }
+    else if (!e.repeat) {
+        e.target.click();
+    }
+});
+
+document.addEventListener("keyup", function (e) {
+    if (e.key != " ") {
+        return;
+    }
+    if (e.target === spacePressedOn) {
+        e.preventDefault();
+        e.target.click();
+    }
+    spacePressedOn = null;
 });
 
 

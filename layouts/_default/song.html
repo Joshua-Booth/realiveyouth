@@ -62,7 +62,7 @@
 
                 <!-- Lyrics: a link out, as lyrics sites' embeds show a cookie wall -->
                 {{ with .Params.lyrics }}
-                <div class="uk-width-1-1 uk-text-center uk-margin">
+                <div class="uk-width-1-1 uk-text-center uk-padding-remove-left uk-margin">
                 {{ if hasPrefix . "http" }}
                     <a class="uk-button uk-button-secondary border-rounded" href="{{ . }}" target="_blank" rel="noopener">Read the lyrics</a>
                 {{ else }}

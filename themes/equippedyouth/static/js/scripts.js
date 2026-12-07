@@ -1,3 +1,16 @@
+// The save buttons are divs, so Enter and Space need to press them like real buttons
+document.addEventListener("keydown", function (e) {
+    var target = e.target;
+    if (e.repeat || target.tagName == "BUTTON" || !target.getAttribute || target.getAttribute("role") != "button") {
+        return;
+    }
+    if (e.key == "Enter" || e.key == " ") {
+        e.preventDefault();
+        target.click();
+    }
+});
+
+
 function hideMoreButton() {
     var button = document.getElementById("moreButton");
     if (button.style.display === "none") {
@@ -161,13 +174,16 @@ function loadSavedPosts() {
 
         // Save Button
         var saveLink = document.createElement("a");
+        saveLink.setAttribute("role", "button");
+        saveLink.setAttribute("tabindex", "0");
+        saveLink.setAttribute("aria-label", "Remove from saved");
         saveLink.addEventListener("click", savePost.bind(null, title, category, type));
         var save = document.createElement("div");
         save.className += "uk-overlay uk-light uk-text-left uk-text-bottom save small-shadow uk-border-circle";
         var saveIcon = document.createElement("img");
         saveIcon.className += "uk-image";
         saveIcon.setAttribute("src", "../img/Save.svg");
-        saveIcon.setAttribute("alt", "Save");
+        saveIcon.setAttribute("alt", "");
         save.appendChild(saveIcon);
         saveLink.appendChild(save);
 

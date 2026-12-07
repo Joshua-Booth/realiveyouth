@@ -18,6 +18,15 @@
 
 <script src="{{.Site.BaseURL}}js/scripts.js"></script>
 
+<!-- Joins the split-up email addresses into mailto links -->
+<script>
+	document.querySelectorAll(".js-email").forEach(function (link) {
+		var address = link.dataset.user + "@" + link.dataset.domain;
+		link.href = "mailto:" + address;
+		link.textContent = address;
+	});
+</script>
+
 <!-- Registers/Updates the service worker for the PWA functionality -->
 <script>
 	if (navigator.serviceWorker || !navigator.serviceWorker.controller) {

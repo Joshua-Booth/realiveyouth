@@ -24,6 +24,7 @@ collections:
       file: "content/contact.md"
       fields:
         - {label: "Title", name: "title", widget: "string", required: true}
+        - {label: "Content", name: "body", widget: "markdown", required: true}
     - label: "Privacy Page"
       name: "privacy"
       file: "content/privacy.md"

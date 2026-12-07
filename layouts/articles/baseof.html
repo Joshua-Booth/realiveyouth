@@ -11,6 +11,7 @@
       	{{ $title = "Redirecting..." }}
     {{ end }}
     <link rel="stylesheet" href="{{.Site.BaseURL}}css/content.css" type="text/css"/>
+    {{- partial "reading-width.html" . }}
 </head>
 <body>
 	<!-- Default Desktop Header -->

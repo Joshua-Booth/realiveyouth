@@ -4,6 +4,7 @@
     {{ block "metadata" . }}{{ end }}
     {{- partial "head.html" . -}}
     <link rel="stylesheet" href="{{.Site.BaseURL}}css/content.css" type="text/css"/>
+    {{- partial "reading-width.html" . }}
 </head>
 <body>
     <!-- Default Desktop Header -->

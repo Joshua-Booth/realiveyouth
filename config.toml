@@ -2,7 +2,6 @@ baseURL = "https://realiveyouth.netlify.app/"
 languageCode = "en-us"
 title = "Realive Equipped Youth Manual"
 theme = "equippedyouth"
-googleAnalytics = "UA-151959494-1"
 
 [params]
   mainSections = ["bible_verses", "questions", "songs", "podcasts", "testimonies", "articles", "videos"]

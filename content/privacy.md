@@ -89,19 +89,6 @@ layout: "privacy"
 <p>We may employ third party companies and individuals to facilitate our Service ("Service Providers"), to provide the Service on our behalf, to perform Service-related services or to assist us in analyzing how our Service is used.</p>
 <p>These third parties have access to your Personal Data only to perform these tasks on our behalf and are obligated not to disclose or use it for any other purpose.</p>
 
-<h3>Analytics</h3>
-<p>We may use third-party Service Providers to monitor and analyse the use of our Service.</p>
-
-<p><strong>Google Analytics (Google LLC)</strong></p>
-<p>Google Analytics is a web analysis service provided by Google LLC (“Google”). Google utilizes the Data collected to track and examine the use of this Application, to prepare reports on its activities and share them with other Google services.
-Google may use the Data collected to contextualize and personalize the ads of its own advertising network.
-Personal Data collected: Cookies; Usage Data.</p>
-
-<p>
-Place of processing: United States – Privacy Policy – Opt Out. Privacy Shield participant.
-</p>
-
-
 <h3>Hosting and backend infrastructure</h3>
 <p>This type of service has the purpose of hosting Data and files that enable this Application to run and be distributed as well as to provide a ready-made infrastructure to run specific features or parts of this Application.
 

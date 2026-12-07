@@ -1,3 +1,37 @@
+// The save buttons are divs, so Enter and Space need to press them like real
+// buttons do: Enter when it goes down and Space when it comes up. Neither key
+// scrolls the page, even when held.
+var spacePressedOn = null;
+
+function isDivButton(element) {
+    return element.tagName != "BUTTON" && element.getAttribute && element.getAttribute("role") == "button";
+}
+
+document.addEventListener("keydown", function (e) {
+    if ((e.key != "Enter" && e.key != " ") || !isDivButton(e.target)) {
+        return;
+    }
+    e.preventDefault();
+    if (e.key == " ") {
+        spacePressedOn = e.target;
+    }
+    else if (!e.repeat) {
+        e.target.click();
+    }
+});
+
+document.addEventListener("keyup", function (e) {
+    if (e.key != " ") {
+        return;
+    }
+    if (e.target === spacePressedOn) {
+        e.preventDefault();
+        e.target.click();
+    }
+    spacePressedOn = null;
+});
+
+
 function hideMoreButton() {
     var button = document.getElementById("moreButton");
     if (button.style.display === "none") {
@@ -161,13 +195,16 @@ function loadSavedPosts() {
 
         // Save Button
         var saveLink = document.createElement("a");
+        saveLink.setAttribute("role", "button");
+        saveLink.setAttribute("tabindex", "0");
+        saveLink.setAttribute("aria-label", "Remove from saved");
         saveLink.addEventListener("click", savePost.bind(null, title, category, type));
         var save = document.createElement("div");
         save.className += "uk-overlay uk-light uk-text-left uk-text-bottom save small-shadow uk-border-circle";
         var saveIcon = document.createElement("img");
         saveIcon.className += "uk-image";
         saveIcon.setAttribute("src", "../img/Save.svg");
-        saveIcon.setAttribute("alt", "Save");
+        saveIcon.setAttribute("alt", "");
         save.appendChild(saveIcon);
         saveLink.appendChild(save);
 
@@ -200,10 +237,9 @@ function loadSavedPosts() {
         cards.push({ key: type + "|" + title, links: [postLink, typeLink], share: shareLink });
     }
 
-    if (content.childElementCount == 0) {
-        errorDiv.style.display = "block";
-        errorDiv.style.visibility = "visible";
-    }
+    var empty = content.childElementCount == 0;
+    errorDiv.style.display = empty ? "block" : "none";
+    errorDiv.style.visibility = empty ? "visible" : "hidden";
 
     // Saved posts only store their title, and the address made from it above
     // is wrong for some posts, so correct each card once the search index loads.

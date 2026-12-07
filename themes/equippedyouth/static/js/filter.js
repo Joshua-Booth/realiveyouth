@@ -19,15 +19,12 @@ function setFilter(filterName) {
 
 UIkit.util.on("#filter", 'afterFilter', function() {
     var content = document.getElementById("category-content");
-    // Show message if no content can be shown
-    if (content.style.height == 0 || content.style.height == "") {
-        errorDiv.style.visibility = "visible";
-        errorDiv.style.display = "block";
-    }
-    else {
-        errorDiv.style.visibility = "hidden";
-        errorDiv.style.display = "none";
-    }
+    // Show message if the filter left nothing to show
+    var shown = Array.prototype.some.call(content.children, function (item) {
+        return getComputedStyle(item).display != "none";
+    });
+    errorDiv.style.visibility = shown ? "hidden" : "visible";
+    errorDiv.style.display = shown ? "none" : "block";
 });
 
 

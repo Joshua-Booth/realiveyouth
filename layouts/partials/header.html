@@ -22,8 +22,8 @@
 			<div class="uk-navbar-right top-nav">
 				<div class="uk-navbar-item uk-visible@s">
 					<!-- Saved Posts -->
-					<a href="{{ .Site.BaseURL}}saved" style="margin-right: 10px">
-						<img class="uk-image" href="#" data-src="{{.Site.BaseURL}}img/Save.svg" width="15px" height="15px" alt="Save" uk-img>
+					<a href="{{ .Site.BaseURL}}saved" style="margin-right: 10px" aria-label="Saved posts">
+						<img class="uk-image" href="#" data-src="{{.Site.BaseURL}}img/Save.svg" width="15px" height="15px" alt="" uk-img>
 					</a>
 					<!-- Search Button -->
 					<a class="uk-navbar-toggle uk-padding-remove" style="margin-right: 4px" aria-label="Search" data-uk-search-icon data-uk-toggle="target: .top-nav; animation: uk-animation-fade" href="#"></a>
@@ -33,7 +33,7 @@
 			<!-- Search Input -->
 			<div class="uk-navbar-left uk-flex-1 top-nav" hidden>
 				<div class="uk-navbar-item uk-width-expand">
-					<form class="uk-search uk-search-navbar uk-width-1-1" action="{{.Site.BaseURL}}search/" onsubmit="this.search.value">
+					<form class="uk-search uk-search-navbar uk-width-1-1" action="{{.Site.BaseURL}}search/">
 						<input class="uk-search-input" type="search" name="s" placeholder="Search...">
 					</form>
 				</div>

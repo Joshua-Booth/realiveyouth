@@ -170,13 +170,14 @@ function loadSavedPosts() {
             var saveIcon = document.createElement("img");
             saveIcon.className += "uk-image";
             saveIcon.setAttribute("src", "../img/Save.svg");
+            saveIcon.setAttribute("alt", "Save");
             save.appendChild(saveIcon);
             saveLink.appendChild(save);
 
             // Share Button
             var shareLink = document.createElement("a");
             shareLink.setAttribute("uk-toggle", "target: #share-modal");
-            shareLink.addEventListener("click", shareSavedPost.bind(null, type, savedPost));
+            shareLink.addEventListener("click", shareSavedPost.bind(null, type, savedPost, title));
             shareLink.setAttribute("href", "#");
         
             var share = document.createElement("div");
@@ -185,6 +186,7 @@ function loadSavedPosts() {
             var shareIcon = document.createElement("img");
             shareIcon.className += "uk-image";
             shareIcon.setAttribute("src", "../img/Share.svg");
+            shareIcon.setAttribute("alt", "Share");
             share.appendChild(shareIcon);
             shareLink.appendChild(share);
 
@@ -205,7 +207,7 @@ function loadSavedPosts() {
 }
 
 
-function shareSavedPost(type, post) {
+function shareSavedPost(type, post, title) {
     // Share Overlay Links
     var linkShare = document.getElementById("link-share");
     var facebookShare = document.getElementById("facebook-share");
@@ -216,6 +218,7 @@ function shareSavedPost(type, post) {
     linkShare.setAttribute("onclick", `copyLink('${window.location.origin}/${type}/${post}');`);
     facebookShare.setAttribute("href", `${'https://facebook.com/sharer.php?u='}${window.location.origin}/${type}/${post}`);
     twitterShare.setAttribute("href", `${'https://twitter.com/intent/tweet?url='}${window.location.origin}/${type}/${post}`);
-    emailShare.setAttribute("href", `${'mailto:?subject={{ .Title }}&amp;body='}${window.location.origin}/${type}/${post}`);
-    smsShare.setAttribute("href", `${'sms:?&amp;body='}${window.location.origin}/${type}/${post}`);
+    var subject = title ? "subject=" + encodeURIComponent(title) + "&" : "";
+    emailShare.setAttribute("href", `mailto:?${subject}body=${window.location.origin}/${type}/${post}`);
+    smsShare.setAttribute("href", `sms:?&body=${window.location.origin}/${type}/${post}`);
 }

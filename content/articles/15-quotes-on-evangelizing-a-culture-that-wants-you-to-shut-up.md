@@ -1,5 +1,7 @@
 ---
-title: 15 Quotes on Evanglizing a Culture That Wants You to Shut Up
+title: 15 Quotes on Evangelizing a Culture That Wants You to Shut Up
+aliases:
+  - /articles/15-quotes-on-evanglizing-a-culture-that-wants-you-to-shut-up/
 date: '2019-11-25'
 categories: share
 type: articles

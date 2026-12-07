@@ -202,7 +202,21 @@
 
     <script>
         var slideIndex = 0;
+        var slideTimer;
         showSlide(); // Start the slideshow on script load
+
+        // Pause the slideshow while its share popup is open, so the popup keeps sharing the slide that was tapped
+        var shareModal = document.getElementById("share-modal");
+        UIkit.util.on(shareModal, "show", function (e) {
+            if (e.target === shareModal) {
+                clearTimeout(slideTimer);
+            }
+        });
+        UIkit.util.on(shareModal, "hidden", function (e) {
+            if (e.target === shareModal) {
+                slideTimer = setTimeout(showSlide, 4000);
+            }
+        });
 
         function showSlide() {
             var i;
@@ -234,7 +248,7 @@
             var postTitle = slides[slideIndex-1].querySelector(".slide-image").alt;
 
             shareSavedPost(postType, postName, postTitle);
-            setTimeout(showSlide, 4000); // Change slide every 4 seconds        
+            slideTimer = setTimeout(showSlide, 4000); // Change slide every 4 seconds        
         }
     </script>
 {{ end }}

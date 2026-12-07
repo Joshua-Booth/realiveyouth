@@ -42,6 +42,25 @@
 	@media (min-width: 1200px) { #page-title h1 { width: auto; } }
 </style>
 
+<!-- Shows where keyboard focus is, as UIkit hides the browser's focus outline -->
+<style>
+	:focus-visible { outline: 2px solid #1e87f0 !important; outline-offset: 2px; }
+	/* Inside boxes that cut off their overflow, the ring goes just inside the element */
+	.uk-cover-container :focus-visible, .uk-heading-line :focus-visible { outline-offset: -2px; }
+	/* Links with no size of their own put the ring on what they show instead: the slide around an image link, or a round save or share button */
+	.uk-cover-container:has(> a:focus-visible)::after { content: ""; position: absolute; inset: 0; z-index: 1; border: 3px solid #1e87f0; border-radius: inherit; pointer-events: none; }
+	a:has(> .uk-border-circle):focus-visible { outline: none !important; }
+	a:focus-visible > .uk-border-circle { outline: 2px solid #1e87f0; outline-offset: 2px; }
+	/* Search boxes count as focus-visible even when tapped, and their cursor already shows focus */
+	.uk-search-input:focus-visible { outline: none !important; }
+</style>
+
+<!-- Makes the phone menu's close button look like the icon inside it -->
+<style>
+	#mobile-nav-close { right: unset; background: none; border: 0; cursor: pointer; }
+	#mobile-nav-close img { display: block; width: 100%; }
+</style>
+
 <!-- UIkit JS -->
 <script src="{{.Site.BaseURL}}js/uikit.min.js"></script>
 <script defer src="{{.Site.BaseURL}}js/uikit-icons.min.js"></script>

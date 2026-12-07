@@ -41,7 +41,7 @@ window.addEventListener('click', function(e) {
 
 document.addEventListener('keyup', function(e) {
     // Escape key filter exit
-    if (e.keyCode == 27) {
+    if (e.keyCode == 27 && filterContainer) {
         filterContainer.setAttribute("hidden", "");
     }
 });

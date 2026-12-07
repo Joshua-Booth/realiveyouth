@@ -3,7 +3,7 @@
 	<div id="footer" class="uk-container">
 		<!-- Copyright and Privacy -->
 		<p class="uk-text-small footer-copyright">
-			<strong>Realive Youth Copyright &copy; 2019 | <a href="{{.Site.BaseURL}}privacy">Privacy</a></strong>
+			<strong>&copy; Realive Youth 2019&ndash;<span class="js-year">{{ now.Year }}</span> | <a href="{{.Site.BaseURL}}privacy">Privacy</a></strong>
 		</p>
 		<!-- Social Media -->
 		<div class="uk-inline uk-align-right uk-margin-remove">
@@ -17,6 +17,13 @@
 <div class="uk-hidden@s mobile-padder"></div>
 
 <script src="{{.Site.BaseURL}}js/scripts.js"></script>
+
+<!-- Shows this year in the copyright notices, which otherwise show the year the site was last built -->
+<script>
+	document.querySelectorAll(".js-year").forEach(function (year) {
+		year.textContent = new Date().getFullYear();
+	});
+</script>
 
 <!-- Joins the split-up email addresses into mailto links -->
 <script>

@@ -35,8 +35,7 @@ function savePost(title, category, type) {
         if (element.toString() == post.toString()) {
             unsave = true;
             console.log("Unsaving Post...");
-            var postIndex = storedPosts.indexOf(post);
-            storedPosts.splice(postIndex, 1);
+            storedPosts.splice(index, 1);
 
             UIkit.notification({
                 message: 'Post Unsaved!',
@@ -72,6 +71,29 @@ function savePost(title, category, type) {
 }
 
 
+// Saved posts only store their title, which doesn't always match the page's
+// address, so look each one up in the search index. Falls back to an address
+// made from the title if the index can't be loaded.
+var postPaths;
+
+function loadPostPaths() {
+    if (!postPaths) {
+        postPaths = fetch("/index.json")
+            .then(function (response) { return response.json(); })
+            .then(function (pages) {
+                var paths = {};
+                pages.forEach(function (page) {
+                    var path = new URL(page.permalink).pathname;
+                    paths[path.split("/")[1] + "|" + page.title] = path;
+                });
+                return paths;
+            })
+            .catch(function () { return {}; });
+    }
+    return postPaths;
+}
+
+
 function loadSavedPosts() {
     if (localStorage.getItem("posts") == null || localStorage.getItem("posts") == "[]") {
         var posts = [];
@@ -81,100 +103,105 @@ function loadSavedPosts() {
 
     var content = document.getElementById("category-content");
 
-    for (let index = 0; index < storedPosts.length; index++) {
-        var element = storedPosts[index];
-        var title = element[0];
-        var category = element[1];
-        var type = element[2];
+    loadPostPaths().then(function (paths) {
+        for (let index = 0; index < storedPosts.length; index++) {
+            var element = storedPosts[index];
+            var title = element[0];
+            var category = element[1];
+            var type = element[2];
         
-        var savedPost = title.replace(/\W+/g, '-').toLowerCase();
+            var savedPost = title.replace(/\W+/g, '-').toLowerCase();
 
-        if (savedPost[savedPost.length - 1] == '-') {
-            savedPost = savedPost.substring(0, savedPost.length - 1);
+            if (savedPost[savedPost.length - 1] == '-') {
+                savedPost = savedPost.substring(0, savedPost.length - 1);
+            }
+
+            var path = paths[type + "|" + title] || "/" + type + "/" + savedPost + "/";
+            savedPost = path.split("/")[2];
+
+            // Saved Post
+            var li = document.createElement("li");
+            li.setAttribute("data-type", type);
+            li.classList.add("uk-list");
+            li.style.marginBottom = "50px";
+
+            // Post Link
+            var postLink = document.createElement("a");
+            postLink.className += "uk-link-reset";
+            postLink.setAttribute("href", path);
+
+            // Post Container
+            var liContainer = document.createElement("div");
+            liContainer.textContent = title;
+            liContainer.className += "uk-padding border-rounded uk-box-shadow-large";
+            postLink.appendChild(liContainer);
+
+            // Type Label
+            var typeLabel = document.createElement("div");
+            typeLabel.className += "uk-overlay uk-light uk-text-left uk-text-bottom type small-shadow";
+        
+            var typeLink = document.createElement("a");
+            typeLink.className += "uk-link-reset";
+
+            if (type == "bible_verses") {
+                typeLink.textContent = "Bible Verse";
+            }
+            else {
+                typeLink.textContent = type.charAt(0).toUpperCase() + type.slice(1);
+            }
+        
+            typeLink.setAttribute("href", path);
+            typeLabel.appendChild(typeLink);
+
+            // Category Label
+            var categoryLabel = document.createElement("div");
+            categoryLabel.className += "uk-overlay uk-light uk-text-left uk-text-bottom category small-shadow";
+            var categoryLink = document.createElement("a");
+            categoryLink.className += "uk-link-reset";
+            categoryLink.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+            categoryLink.setAttribute("href", "../categories/" + category);
+            categoryLabel.appendChild(categoryLink);
+
+            // Save Button
+            var saveLink = document.createElement("a");
+            saveLink.addEventListener("click", savePost.bind(null, title, category, type));
+            var save = document.createElement("div");
+            save.className += "uk-overlay uk-light uk-text-left uk-text-bottom save small-shadow uk-border-circle";
+            var saveIcon = document.createElement("img");
+            saveIcon.className += "uk-image";
+            saveIcon.setAttribute("src", "../img/Save.svg");
+            save.appendChild(saveIcon);
+            saveLink.appendChild(save);
+
+            // Share Button
+            var shareLink = document.createElement("a");
+            shareLink.setAttribute("uk-toggle", "target: #share-modal");
+            shareLink.addEventListener("click", shareSavedPost.bind(null, type, savedPost));
+            shareLink.setAttribute("href", "#");
+        
+            var share = document.createElement("div");
+            share.className += "uk-overlay uk-light uk-text-left uk-text-bottom share small-shadow uk-border-circle";
+        
+            var shareIcon = document.createElement("img");
+            shareIcon.className += "uk-image";
+            shareIcon.setAttribute("src", "../img/Share.svg");
+            share.appendChild(shareIcon);
+            shareLink.appendChild(share);
+
+            li.appendChild(typeLabel);
+            li.appendChild(postLink);
+            li.appendChild(categoryLabel);
+            li.appendChild(saveLink);
+            li.appendChild(shareLink);
+        
+            content.appendChild(li);
         }
 
-        // Saved Post
-        var li = document.createElement("li");
-        li.setAttribute("data-type", type);
-        li.classList.add("uk-list");
-        li.style.marginBottom = "50px";
-
-        // Post Link
-        var postLink = document.createElement("a");
-        postLink.className += "uk-link-reset";
-        postLink.setAttribute("href", "../" + type + "/" + savedPost);
-
-        // Post Container
-        var liContainer = document.createElement("div");
-        liContainer.textContent = title;
-        liContainer.className += "uk-padding border-rounded uk-box-shadow-large";
-        postLink.appendChild(liContainer);
-
-        // Type Label
-        var typeLabel = document.createElement("div");
-        typeLabel.className += "uk-overlay uk-light uk-text-left uk-text-bottom type small-shadow";
-        
-        var typeLink = document.createElement("a");
-        typeLink.className += "uk-link-reset";
-
-        if (type == "bible_verses") {
-            typeLink.textContent = "Bible Verse";
+        if (content.childElementCount == 0) {
+            errorDiv.style.display = "block";
+            errorDiv.style.visibility = "visible";
         }
-        else {
-            typeLink.textContent = type.charAt(0).toUpperCase() + type.slice(1);
-        }
-        
-        typeLink.setAttribute("href", "../" + type + "/" + savedPost);
-        typeLabel.appendChild(typeLink);
-
-        // Category Label
-        var categoryLabel = document.createElement("div");
-        categoryLabel.className += "uk-overlay uk-light uk-text-left uk-text-bottom category small-shadow";
-        var categoryLink = document.createElement("a");
-        categoryLink.className += "uk-link-reset";
-        categoryLink.textContent = category.charAt(0).toUpperCase() + category.slice(1);
-        categoryLink.setAttribute("href", "../categories/" + category);
-        categoryLabel.appendChild(categoryLink);
-
-        // Save Button
-        var saveLink = document.createElement("a");
-        saveLink.setAttribute("onclick", `savePost('${title}', '${category}', '${type}')`);
-        var save = document.createElement("div");
-        save.className += "uk-overlay uk-light uk-text-left uk-text-bottom save small-shadow uk-border-circle";
-        var saveIcon = document.createElement("img");
-        saveIcon.className += "uk-image";
-        saveIcon.setAttribute("src", "../img/Save.svg");
-        save.appendChild(saveIcon);
-        saveLink.appendChild(save);
-
-        // Share Button
-        var shareLink = document.createElement("a");
-        shareLink.setAttribute("uk-toggle", "target: #share-modal");
-        shareLink.setAttribute("onclick", `shareSavedPost('${type}', '${savedPost}')`);
-        shareLink.setAttribute("href", "#");
-        
-        var share = document.createElement("div");
-        share.className += "uk-overlay uk-light uk-text-left uk-text-bottom share small-shadow uk-border-circle";
-        
-        var shareIcon = document.createElement("img");
-        shareIcon.className += "uk-image";
-        shareIcon.setAttribute("src", "../img/Share.svg");
-        share.appendChild(shareIcon);
-        shareLink.appendChild(share);
-
-        li.appendChild(typeLabel);
-        li.appendChild(postLink);
-        li.appendChild(categoryLabel);
-        li.appendChild(saveLink);
-        li.appendChild(shareLink);
-        
-        content.appendChild(li);
-    }
-
-    if (content.childElementCount == 0) {
-        errorDiv.style.display = "block";
-        errorDiv.style.visibility = "visible";
-    }
+    });
 }
 
 

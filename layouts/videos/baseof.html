@@ -3,11 +3,6 @@
 <head>
     {{ block "metadata" . }}{{ end }}
     {{- partial "head.html" . -}}
-    <title>
-		{{ block "title" . }}
-      		{{ .Site.Title }}
-		{{ end }}
-	</title>
 
 	<!-- Redirect external YouTube videos to external website link -->
     {{ $title := .Title }}

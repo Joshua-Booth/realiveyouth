@@ -42,6 +42,12 @@
 	@media (min-width: 1200px) { #page-title h1 { width: auto; } }
 </style>
 
+<!-- Makes the phone menu's close button look like the icon inside it -->
+<style>
+	#mobile-nav-close { right: unset; background: none; border: 0; cursor: pointer; }
+	#mobile-nav-close img { display: block; width: 100%; }
+</style>
+
 <!-- UIkit JS -->
 <script src="{{.Site.BaseURL}}js/uikit.min.js"></script>
 <script defer src="{{.Site.BaseURL}}js/uikit-icons.min.js"></script>

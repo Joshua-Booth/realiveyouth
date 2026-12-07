@@ -4,7 +4,9 @@
 		<ul class="uk-nav uk-nav-primary uk-nav-left">
 			<li class="uk-nav-header">
 				<!-- Navigation Close Button -->
-				<img id="mobile-nav-close" class="uk-offcanvas-close flip navbutton uk-hidden@m" data-src="{{.Site.BaseURL}}/img/Navigation.svg" alt="Navigate" uk-img>
+				<button type="button" id="mobile-nav-close" class="uk-offcanvas-close uk-hidden@m" aria-label="Close menu">
+					<img class="flip navbutton" data-src="{{.Site.BaseURL}}/img/Navigation.svg" alt="" uk-img>
+				</button>
 				<!-- Logo -->
 				<a href="{{.Site.BaseURL}}" class="uk-padding-remove" title="Logo">
 					<img class="uk-logo uk-align-right" alt="Logo" height=36px width=36px src="{{.Site.BaseURL}}img/icons/icon-72x72.png">

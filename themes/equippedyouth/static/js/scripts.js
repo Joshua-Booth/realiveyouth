@@ -1,12 +1,15 @@
 // The save buttons are divs, so Enter and Space need to press them like real buttons
 document.addEventListener("keydown", function (e) {
     var target = e.target;
-    if (e.repeat || target.tagName == "BUTTON" || !target.getAttribute || target.getAttribute("role") != "button") {
+    if (target.tagName == "BUTTON" || !target.getAttribute || target.getAttribute("role") != "button") {
         return;
     }
     if (e.key == "Enter" || e.key == " ") {
+        // Held keys repeat, so press once but keep the page from scrolling on every repeat
         e.preventDefault();
-        target.click();
+        if (!e.repeat) {
+            target.click();
+        }
     }
 });
 

@@ -11,6 +11,8 @@
     
     {{- partial "navigation.html" . -}}
 
+    <main>
+
 	{{ $title := .Title }}
 	{{ $image := "" }}
 	{{ $blur := false }}
@@ -178,6 +180,8 @@
 			</div>
 		</div>
 	</div>
+
+	</main>
 
 	{{ block "footer" . }}{{ end }}
 	

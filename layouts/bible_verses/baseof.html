@@ -11,6 +11,8 @@
     
     {{- partial "navigation.html" . -}}
 
+    <main>
+
     <!-- Custom Mobile Header -->
     <div class="uk-cover-container uk-width-1-1 uk-height-large">
 		<!-- Logo -->
@@ -56,6 +58,8 @@
 	{{ block "main" . }}
 	{{ end }}
 	</div>
+
+	</main>
 
 	{{ block "footer" . }}{{ end }}
 	{{- partial "mobilenav.html" . -}}

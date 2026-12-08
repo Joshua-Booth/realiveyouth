@@ -2,5 +2,7 @@
 <style>
 	.single-content-container { max-width: 560px; }
 	.single-content-width { width: 560px; }
+	/* Lets long links break onto a new line rather than widen the page on small phones */
+	.single-content-width { overflow-wrap: anywhere; }
 	@media (min-width: 451px) { .single-content-container .content-title { max-width: 100%; } }
 </style>

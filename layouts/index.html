@@ -203,20 +203,49 @@
     <script>
         var slideIndex = 0;
         var slideTimer;
+        var slideshow = document.querySelector(".slideshow-container");
+        var shareModal = document.getElementById("share-modal");
+        var sharing = false;
         showSlide(); // Start the slideshow on script load
 
         // Pause the slideshow while its share popup is open, so the popup keeps sharing the slide that was tapped
-        var shareModal = document.getElementById("share-modal");
         UIkit.util.on(shareModal, "show", function (e) {
             if (e.target === shareModal) {
+                sharing = true;
                 clearTimeout(slideTimer);
             }
         });
         UIkit.util.on(shareModal, "hidden", function (e) {
             if (e.target === shareModal) {
-                slideTimer = setTimeout(showSlide, 4000);
+                sharing = false;
+                scheduleSlide();
             }
         });
+
+        // Pause it while keyboard focus is on a slide too, as the next slide would hide the focused link and drop focus back to the top of the page
+        slideshow.addEventListener("focusin", function () { setTimeout(scheduleSlide); });
+        slideshow.addEventListener("focusout", function () { setTimeout(scheduleSlide); });
+
+        function keyboardFocusOnSlide() {
+            var focused = document.activeElement;
+            if (!focused || !slideshow.contains(focused)) {
+                return false;
+            }
+            try {
+                return focused.matches(":focus-visible");
+            }
+            catch (e) {
+                return true; // Browsers without :focus-visible
+            }
+        }
+
+        // Shows the next slide in 4 seconds, unless the slideshow is paused
+        function scheduleSlide() {
+            clearTimeout(slideTimer);
+            if (!sharing && !keyboardFocusOnSlide()) {
+                slideTimer = setTimeout(showSlide, 4000);
+            }
+        }
 
         function showSlide() {
             var i;
@@ -248,7 +277,7 @@
             var postTitle = slides[slideIndex-1].querySelector(".slide-image").alt;
 
             shareSavedPost(postType, postName, postTitle);
-            slideTimer = setTimeout(showSlide, 4000); // Change slide every 4 seconds        
+            scheduleSlide();
         }
     </script>
 {{ end }}

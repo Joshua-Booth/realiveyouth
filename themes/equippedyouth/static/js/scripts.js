@@ -98,7 +98,7 @@ function savePost(title, category, type) {
 
 // Says a post was added to or removed from the Saved page, with the bookmark filled in or empty to match the save button
 function showSaveMessage(saved) {
-    var bookmark = '<svg viewBox="0 0 102.17 157.73" aria-hidden="true" focusable="false"><path d="M95.67,136.73V26.45c0-11-8.08-19.95-18-19.95H24.54c-10,0-18,8.93-18,19.95V136.73L51.09,71.61Z" fill="' + (saved ? '#fff' : 'none') + '" stroke="#fff" stroke-width="13"/></svg>';
+    var bookmark = '<svg width="10" height="16" viewBox="0 0 102.17 157.73" aria-hidden="true" focusable="false"><path d="M95.67,136.73V26.45c0-11-8.08-19.95-18-19.95H24.54c-10,0-18,8.93-18,19.95V136.73L51.09,71.61Z" fill="' + (saved ? '#fff' : 'none') + '" stroke="#fff" stroke-width="13"/></svg>';
     UIkit.notification.closeAll(null, true);
     UIkit.notification({
         message: bookmark + (saved ? 'Added to Saved' : 'Removed from Saved'),

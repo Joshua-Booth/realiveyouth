@@ -4,3 +4,9 @@
 
 [build.environment]
   HUGO_VERSION = "0.81.0"
+
+# Builds previews with their own address, so their pages load their own
+# scripts and links instead of the live site's. Netlify's address has no
+# trailing slash, and Hugo needs one.
+[context.deploy-preview]
+  command = "hugo -b $DEPLOY_PRIME_URL/"

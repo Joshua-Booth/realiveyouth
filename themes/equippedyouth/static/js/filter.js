@@ -1,12 +1,16 @@
 var errorDiv = document.getElementById("no-filter-content");
 var filter = document.getElementById("filter");
 var filterContainer = document.getElementById("filter-container");
+var onSavedPage = document.querySelector(".saved-content") != null;
 
 
 function setFilter(filterName) {
     // Sets the current filter for the content
     var setFilter = document.getElementById("set-filter").children[0];
-    if (filterName == 'all') {
+    if (onSavedPage) {
+        errorDiv.textContent = filterName == 'all' ? "No saved posts found." : "No saved " + filterName + " found.";
+    }
+    else if (filterName == 'all') {
         errorDiv.textContent = "No content found for this category!";
     }
     else {

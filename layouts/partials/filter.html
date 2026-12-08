@@ -1,8 +1,41 @@
-<!-- Desktop Filter -->
-<div class="uk-navbar-container uk-position-fixed uk-position-bottom filter desktop-filter uk-visible@s">
-    <div class="uk-position-right uk-border-circle">
+<!-- Desktop Filter. Only the round button takes clicks, so the clear strip around it doesn't block the posts under it -->
+<div class="uk-navbar-container uk-position-fixed uk-position-bottom filter desktop-filter uk-visible@s" style="z-index: 1; pointer-events: none;">
+    <div class="uk-position-right uk-border-circle" style="pointer-events: auto;">
         <a class="filter-button" href="#" uk-toggle="target: #filter-container">
             <img class="uk-image uk-visible" data-src="{{.Site.BaseURL}}img/Filter.svg" width="60px" height="60px" alt="Filter" uk-img>
         </a>
     </div>
 </div>
+
+<!-- Keeps the filter button above the footer once the footer scrolls into view, so the footer doesn't cover it -->
+<script>
+    (function () {
+        var filter = document.querySelector(".desktop-filter");
+        var waiting = false;
+
+        function placeFilter() {
+            waiting = false;
+            var footer = document.querySelector("footer");
+            if (footer) {
+                var footerShowing = document.documentElement.clientHeight - footer.getBoundingClientRect().top;
+                filter.style.bottom = Math.max(0, footerShowing) + "px";
+            }
+        }
+
+        // Moves the button at most once a frame
+        function schedulePlaceFilter() {
+            if (!waiting) {
+                waiting = true;
+                requestAnimationFrame(placeFilter);
+            }
+        }
+
+        window.addEventListener("scroll", schedulePlaceFilter);
+        window.addEventListener("resize", schedulePlaceFilter);
+        window.addEventListener("load", schedulePlaceFilter);
+        // Filtering the posts changes the page's height without scrolling it
+        if (window.ResizeObserver) {
+            new ResizeObserver(schedulePlaceFilter).observe(document.body);
+        }
+    })();
+</script>

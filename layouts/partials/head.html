@@ -70,6 +70,17 @@
 	.is-saved img { filter: brightness(0); }
 </style>
 
+<!-- Styles the save and unsave messages as a black label like the post type labels, low on the screen and clear of the phone navigation bar -->
+<style>
+	.uk-notification-bottom-center { left: 10px; right: 10px; bottom: 24px; width: auto; margin: 0; pointer-events: none; }
+	.uk-notification .uk-notification-message { width: -webkit-fit-content; width: -moz-fit-content; width: fit-content; max-width: 100%; box-sizing: border-box; margin: 10px auto 0; padding: 12px 20px; border-radius: 999px; background: #000; color: #fff; font-size: 1rem; line-height: 1.4; box-shadow: 0 3px 6px rgba(0, 0, 0, .19); pointer-events: auto; }
+	.uk-notification-message > div { display: flex; align-items: center; }
+	.uk-notification-message svg { flex: none; height: 16px; width: auto; margin-right: 10px; -webkit-filter: none; filter: none; }
+	.uk-notification-close { display: none !important; }
+	@media (max-width: 639px) { .uk-notification-bottom-center { bottom: 82px; } }
+	@media (prefers-reduced-motion: reduce) { .uk-notification-message { transition: none !important; } }
+</style>
+
 <!-- Makes the phone menu's close button look like the icon inside it -->
 <style>
 	#mobile-nav-close { right: unset; background: none; border: 0; cursor: pointer; }

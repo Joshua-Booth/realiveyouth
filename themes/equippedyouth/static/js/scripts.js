@@ -71,12 +71,7 @@ function savePost(title, category, type) {
             console.log("Unsaving Post...");
             storedPosts.splice(index, 1);
 
-            UIkit.notification({
-                message: 'Post Unsaved!',
-                status: 'danger',
-                pos: 'top-center',
-                timeout: 5000
-            });
+            showSaveMessage(false);
 
             if (window.location.pathname == "/saved/" || window.location.pathname == "/saved") {
                 window.location.reload(false);
@@ -88,12 +83,7 @@ function savePost(title, category, type) {
     if (!unsave && post != "[]") {
         console.log("Saving post '" + title + "'.");
         storedPosts.push(post);
-        UIkit.notification({
-            message: 'Post Saved!',
-            status: 'success',
-            pos: 'top-center',
-            timeout: 5000
-        });
+        showSaveMessage(true);
     }
 
     localStorage.removeItem("posts");
@@ -103,6 +93,18 @@ function savePost(title, category, type) {
         loadSavedPosts();
     }
     showSavedPosts();
+}
+
+
+// Says a post was added to or removed from the Saved page, with the bookmark filled in or empty to match the save button
+function showSaveMessage(saved) {
+    var bookmark = '<svg viewBox="0 0 102.17 157.73" aria-hidden="true" focusable="false"><path d="M95.67,136.73V26.45c0-11-8.08-19.95-18-19.95H24.54c-10,0-18,8.93-18,19.95V136.73L51.09,71.61Z" fill="' + (saved ? '#fff' : 'none') + '" stroke="#fff" stroke-width="13"/></svg>';
+    UIkit.notification.closeAll(null, true);
+    UIkit.notification({
+        message: bookmark + (saved ? 'Added to Saved' : 'Removed from Saved'),
+        pos: 'bottom-center',
+        timeout: 3000
+    });
 }
 
 

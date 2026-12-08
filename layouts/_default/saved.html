@@ -11,6 +11,8 @@
     
     {{- partial "navigation.html" . -}}
 
+    <main>
+
     <!-- Custom Mobile Header -->
     <div class="uk-cover-container uk-width-1-1 uk-height-large">
         <!-- Logo -->
@@ -42,8 +44,8 @@
                     <!-- Content Filter UI -->
                     <div id="filter" uk-filter="target: .js-filter">
                         <div id="filter-container" class="uk-grid-small uk-grid-divider uk-child-width-auto filter-controls" hidden uk-grid>
-                            <div id="filter-dialog" class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
-                                <h2 class="uk-modal-title uk-text-center">Filter Resources</h2>
+                            <div id="filter-dialog" class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical" role="dialog" aria-modal="true" aria-labelledby="filter-title">
+                                <h2 id="filter-title" class="uk-modal-title uk-text-center">Filter Resources</h2>
                                 <button class="uk-modal-close-default filter-button" type="button" aria-label="Close filters" data-uk-icon="close" uk-toggle="target: #filter-container"></button>
                                 
                                 <!-- Filter Options -->
@@ -90,6 +92,8 @@
 			</div>
 		</div>
 	</div>
+
+	</main>
 
 	{{ block "footer" . }}{{ end }}
 	

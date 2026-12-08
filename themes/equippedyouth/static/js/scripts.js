@@ -102,7 +102,30 @@ function savePost(title, category, type) {
     if (window.location.pathname == "/saved/" || window.location.pathname == "/saved") {
         loadSavedPosts();
     }
+    showSavedPosts();
 }
+
+
+// Fills in the save button of each post that's already saved
+function showSavedPosts() {
+    var saved;
+    try {
+        saved = JSON.parse(localStorage.getItem("posts") || "[]").map(String);
+    }
+    catch (e) {
+        return;
+    }
+    document.querySelectorAll("[aria-pressed][data-title]").forEach(function (button) {
+        var isSaved = saved.indexOf([button.dataset.title, button.dataset.category, button.dataset.type].toString()) != -1;
+        button.setAttribute("aria-pressed", isSaved);
+        button.classList.toggle("is-saved", isSaved);
+    });
+}
+
+showSavedPosts();
+// Catches saves made in another tab, or on a post before coming back to this page
+window.addEventListener("storage", showSavedPosts);
+window.addEventListener("pageshow", showSavedPosts);
 
 
 // Maps each post's section and title to its address, from the search index.
@@ -200,7 +223,7 @@ function loadSavedPosts() {
         saveLink.setAttribute("aria-label", "Remove from saved");
         saveLink.addEventListener("click", savePost.bind(null, title, category, type));
         var save = document.createElement("div");
-        save.className += "uk-overlay uk-light uk-text-left uk-text-bottom save small-shadow uk-border-circle";
+        save.className += "uk-overlay uk-light uk-text-left uk-text-bottom save small-shadow uk-border-circle is-saved";
         var saveIcon = document.createElement("img");
         saveIcon.className += "uk-image";
         saveIcon.setAttribute("src", "../img/Save.svg");

@@ -36,8 +36,8 @@
 
 <!-- Registers/Updates the service worker for the PWA functionality -->
 <script>
-	if (navigator.serviceWorker || !navigator.serviceWorker.controller) {
-		if (navigator.serviceWorker.controller != null) {
+	if (navigator.serviceWorker) {
+		if (navigator.serviceWorker.controller) {
 			navigator.serviceWorker.getRegistrations().then(function (registrations) {
 				for (let registration of registrations) {
 					registration.update();

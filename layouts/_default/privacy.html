@@ -10,6 +10,8 @@
     
     {{- partial "navigation.html" . -}}
 
+    <main>
+
     <!-- Custom Mobile Header -->
     <div class="uk-cover-container uk-width-1-1 uk-height-large">
 		<!-- Logo -->
@@ -47,7 +49,7 @@
                 <!-- Contact -->
                 <div class="uk-width-1-3@m">
                     <h2 class="uk-h4 uk-heading-line uk-text-bold" style="text-align:center">
-                        <a class="uk-text-secondary" href="{{.Site.BaseURL}}/contact"><span>Contact Us</span></a>
+                        <a class="uk-text-secondary" href="{{.Site.BaseURL}}contact"><span>Contact Us</span></a>
                     </h2>
                     <div class="uk-tile uk-tile-small uk-tile-muted uk-border-rounded">
                         For further information <br />
@@ -58,6 +60,8 @@
         </div>
     </div>
             
+    </main>
+
     {{ block "footer" . }}{{ end }}
     {{- partial "mobilenav.html" . -}}
     {{- partial "offcanvas.html" . -}}

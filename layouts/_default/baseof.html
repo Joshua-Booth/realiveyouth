@@ -8,10 +8,10 @@
     {{- partial "header.html" . -}}
     {{- partial "navigation.html" . -}}
 
-    <div id="content">
+    <main id="content">
     {{ block "main" . }}
     {{ end }}
-    </div>
+    </main>
 
     {{- partial "mobilenav.html" . -}}
     {{- partial "offcanvas.html" . -}}

@@ -19,6 +19,8 @@
     
     {{- partial "navigation.html" . -}}
 
+    <main>
+
 	<!-- Custom Mobile Header -->
     <div class="uk-cover-container uk-width-1-1 uk-height-large">
 		<!-- Logo -->
@@ -54,7 +56,7 @@
       
       	{{ if eq .Params.link "" }}
         <!-- Save Button -->
-        <div data-uk-scrollspy="cls: uk-animation-slide-bottom-small uk-border-circle uk-overlay single-post-save small-shadow" role="button" tabindex="0" aria-label="Save" onclick="savePost('{{ .Title }}', '{{ .Params.categories }}', '{{ .Type }}');">
+        <div data-uk-scrollspy="cls: uk-animation-slide-bottom-small uk-border-circle uk-overlay single-post-save small-shadow" role="button" tabindex="0" aria-label="Save" aria-pressed="false" data-title="{{ .Title }}" data-category="{{ .Params.categories }}" data-type="{{ .Type }}" onclick="savePost(this.dataset.title, this.dataset.category, this.dataset.type);">
           	<img class="uk-image" href="#" data-src="{{.Site.BaseURL}}/img/Save.svg" width="30px" height="30px" alt="Save" uk-img>
         </div>
 
@@ -75,6 +77,8 @@
 	{{ end }}
 	</div>
 	
+	</main>
+
 	{{ block "footer" . }}{{ end }}
 	{{- partial "mobilenav.html" . -}}
 	{{- partial "offcanvas.html" . -}}
